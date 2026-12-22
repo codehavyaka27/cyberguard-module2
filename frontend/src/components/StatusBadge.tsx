@@ -1,0 +1,2 @@
+import { titleCase } from '../utils';
+export default function StatusBadge({value}:{value:string}){const v=value.toLowerCase();let tone='neutral';if(['closed','approved','reviewed','exact'].includes(v))tone='success';else if(['high','critical','information_required','possible','investigating'].includes(v))tone='warning';else if(['rejected','none'].includes(v))tone='danger';else if(['not_reviewed','submitted','open','match_found'].includes(v))tone='info';return <span className={`status-badge ${tone}`}>{titleCase(value)}</span>}
